@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trò chơi ôn bài của cô Trúc</title>
+<meta name="description" content="Trò chơi 3D ôn Tin học, Toán, Tiếng Việt, Tiếng Anh cho học sinh lớp 1 đến lớp 5. Chơi ngay trên trình duyệt.">
+<meta property="og:title" content="Trò chơi ôn bài của cô Trúc"><meta property="og:description" content="Trò chơi 3D cho học sinh lớp 1 đến lớp 5."><meta property="og:type" content="website"><meta property="og:image" content="https://pektruc.github.io/v2/anh/chia-se.jpg">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="anh/icon.svg" type="image/svg+xml">
+<link rel="preload" href="lib/fonts/lexend-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="lib/fonts.css">
+<link rel="stylesheet" href="trang.css">
+</head>
+<body>
+<a class="bo-qua" href="#tro-choi">Tới danh sách trò chơi</a>
+<header class="dau">
+  <a class="ten" href="index.html">Lớp học cô Trúc</a>
+  <a class="vao-lop" href="../class/"><img src="../class/icon.svg" alt="" width="30" height="30">Vào lớp</a>
+  <button class="tk" id="nutTK" type="button"></button>
+</header>
+
+<section class="mo-dau" aria-labelledby="tieuDe">
+  <canvas id="trangVo" aria-hidden="true"></canvas>
+  <div class="loi">
+    <h1 id="tieuDe">Em học lớp mấy?</h1>
+    <div class="so-lop" role="group" aria-label="Chọn lớp" id="lop"></div>
+  </div>
+  <p class="goi" id="goi" aria-live="polite"></p>
+</section>
+
+<main id="tro-choi">
+  <h2 class="an" id="hTro">Trò chơi</h2>
+  <div class="mon" role="group" aria-label="Chọn môn" id="mon"></div>
+  <div class="luoi" id="luoi"></div>
+</main>
+
+<footer>
+  <details id="luu-diem"><summary>Dành cho phụ huynh và thầy cô</summary>
+    <p id="luuNoi"></p>
+    <p>Nên dùng Chrome hoặc Edge để có giọng đọc tiếng Việt. Máy không hiện được hình 3D thì trò chơi mở bản 2D cùng nội dung.</p>
+    <p><a href="giao-vien.html" id="gv">Trang giáo viên</a> <a id="ban1" href="../">Trang bản cũ</a> <a href="thu-vien.html">Vật thể 3D</a></p>
+  </details>
+  <p>Cô Bùi Thị Phương Trúc, Trường Trung-Tiểu học Pétrus Ký</p>
+</footer>
+<script src="lib/luu.js"></script>
+<script src="ds-game.js"></script>
+<script src="trang.js"></script>
+</body>
+</html>

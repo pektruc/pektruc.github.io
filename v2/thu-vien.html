@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Thư viện vật thể 3D</title><link rel="stylesheet" href="lib/fonts.css">
+<style>*{box-sizing:border-box}body{margin:0;font:400 16px/1.5 Lexend,sans-serif;color:#241d4f;background:#fff}main{max-width:1180px;margin:auto;padding:28px 20px 60px}a{color:#3d2c9e}h1{font-size:34px;line-height:1.2;margin:18px 0 6px}h2{font-size:21px;margin:34px 0 10px}
+#to{position:sticky;top:0;background:#dcecfb;height:46vh;margin-top:18px}#to canvas{width:100%;height:100%;display:block;touch-action:none;cursor:grab}#ten{position:absolute;left:16px;top:12px;font-weight:650;font-size:20px}
+.ds{display:flex;flex-wrap:wrap;gap:8px}.ds button{font:inherit;color:inherit;background:#eceafa;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;min-height:44px}.ds button[aria-pressed=true]{background:#3d2c9e;color:#fff}button:focus-visible,a:focus-visible{outline:3px solid #f7b500;outline-offset:2px}</style></head>
+<body><main><a href="index.html">Về trang trò chơi</a><h1>Thư viện vật thể 3D</h1><p>Các vật thể trong game đều dựng từ những khối đơn giản. Chọn một vật rồi kéo để xoay.</p>
+<div id="to"><canvas></canvas><div id="ten"></div></div><div id="ds"></div></main>
+<script src="lib/three.min.js"></script><script src="lib/khoi.js"></script><script src="lib/vat-the.js"></script><!--them--><script>
+const cv=document.querySelector('canvas'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true}),S=new THREE.Scene(),C=new THREE.PerspectiveCamera(35,1,.1,50);
+S.add(new THREE.HemisphereLight('#fff','#b8b2d8',1.9));const L=new THREE.DirectionalLight('#fff4dc',2.1);L.position.set(3,6,5);S.add(L);
+let v=null,ry=.5,rx=.25,keo=null,tu=true;function chon(id){if(v)S.remove(v);const o=Khoi.tao(id);v=Khoi.vua(o,2);v.vat=o;S.add(v);document.getElementById('ten').textContent=o.userData.ten;document.querySelectorAll('[data-id]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));ve()}
+function ve(t){const w=cv.clientWidth,h=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix();const k=v?v.userData.kt.y/2:1,d=5.2;C.position.set(Math.sin(ry)*Math.cos(rx)*d,k+Math.sin(rx)*d,Math.cos(ry)*Math.cos(rx)*d);C.lookAt(0,k,0);if(v&&v.vat.dien&&t)v.vat.dien('dung',t/1000);R.render(S,C)}
+cv.onpointerdown=e=>{keo=[e.clientX,e.clientY];tu=false;cv.setPointerCapture(e.pointerId)};cv.onpointermove=e=>{if(!keo)return;ry-=(e.clientX-keo[0])*.01;rx=Math.max(-.2,Math.min(1.3,rx+(e.clientY-keo[1])*.01));keo=[e.clientX,e.clientY]};cv.onpointerup=()=>keo=null;
+const nh={};Khoi.ds().forEach(o=>(nh[o.nhom]=nh[o.nhom]||[]).push(o));document.getElementById('ds').innerHTML=Object.entries(nh).map(([n,a])=>`<h2>${n}</h2><div class="ds">${a.map(o=>`<button data-id="${o.id}">${o.ten}</button>`).join('')}</div>`).join('');document.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>chon(b.dataset.id));
+chon('robot');const cham=matchMedia('(prefers-reduced-motion:reduce)').matches;(function lap(t){if(!document.hidden){if(tu&&!cham)ry+=.006;ve(t)}requestAnimationFrame(lap)})(0);
+</script></body></html>
